@@ -441,3 +441,230 @@ button {
     max-width: 280px;
     margin: 0 auto;
 }
+
+/* ==============================
+   PAGE HEADER
+================================= */
+
+.page-header {
+    margin-bottom: 30px;
+}
+
+.page-header h1 {
+    font-size: 26px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.page-header p {
+    color: var(--text-secondary);
+    font-size: 13px;
+}
+
+/* ==============================
+   FORM CARD
+================================= */
+
+.form-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 30px;
+    max-width: 850px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    margin-bottom: 22px;
+    flex: 1;
+    min-width: 0;
+}
+
+.form-group label {
+    color: var(--text-secondary);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 13px 14px;
+    color: var(--text-primary);
+    font-family: inherit;
+    font-size: 12px;
+    outline: none;
+    transition: 0.2s ease;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: var(--accent);
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+    color: var(--text-muted);
+}
+
+.form-group select option {
+    background: var(--bg-secondary);
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 110px;
+}
+
+.form-row {
+    display: flex;
+    gap: 20px;
+}
+
+/* ==============================
+   FORM ACTIONS
+================================= */
+
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 12px;
+    border-top: 1px solid var(--border);
+    padding-top: 22px;
+    margin-top: 10px;
+}
+
+.cancel-btn {
+    padding: 12px 18px;
+    color: var(--text-secondary);
+    font-size: 12px;
+    border-radius: 9px;
+    background: var(--bg-hover);
+}
+
+.cancel-btn:hover {
+    color: var(--text-primary);
+}
+
+/* MY LIBRARY */
+
+.library-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+    gap: 22px;
+}
+
+.library-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    transition: 0.25s ease;
+}
+
+.library-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--accent);
+}
+
+.library-poster,
+.poster-placeholder {
+    width: 100%;
+    height: 260px;
+    object-fit: cover;
+}
+
+.poster-placeholder {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: var(--bg-secondary);
+    color: var(--accent);
+    font-size: 45px;
+}
+
+.library-card-content {
+    padding: 18px;
+}
+
+.library-card-content h3 {
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 7px;
+}
+
+.library-meta {
+    color: var(--text-secondary);
+    font-size: 11px;
+    margin-bottom: 14px;
+}
+
+.status-badge {
+    display: inline-block;
+    padding: 6px 10px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 600;
+    background: var(--bg-hover);
+    color: var(--text-secondary);
+}
+
+.status-badge.completed {
+    color: var(--success);
+    background: rgba(46, 204, 113, 0.1);
+}
+
+.status-badge.watching {
+    color: var(--accent);
+    background: rgba(152, 117, 245, 0.12);
+}
+
+.status-badge.watchlist {
+    color: var(--warning);
+    background: rgba(241, 196, 15, 0.1);
+}
+
+.library-rating {
+    margin-top: 12px;
+    font-size: 12px;
+    color: var(--warning);
+}
+
+.library-genre {
+    margin-top: 8px;
+    color: var(--text-secondary);
+    font-size: 11px;
+}
+
+.empty-library {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 70px 20px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+}
+
+.empty-library > i {
+    font-size: 45px;
+    color: var(--accent);
+    margin-bottom: 20px;
+}
+
+.empty-library h3 {
+    margin-bottom: 10px;
+}
+
+.empty-library p {
+    color: var(--text-secondary);
+    font-size: 13px;
+    margin-bottom: 25px;
+}

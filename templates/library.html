@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+
+{% block title %}My Library | WatchDeck{% endblock %}
+
+{% block content %}
+
+<div class="page-header">
+    <div>
+        <h1>My Library</h1>
+        <p>Your personal collection of movies, TV shows and anime.</p>
+    </div>
+</div>
+
+<div class="library-grid">
+
+    {% for title in titles %}
+
+    <div class="library-card">
+
+        {% if title.poster_url %}
+            <img src="{{ title.poster_url }}" alt="{{ title.title }}" class="library-poster">
+        {% else %}
+            <div class="poster-placeholder">
+                <i class="fa-solid fa-film"></i>
+            </div>
+        {% endif %}
+
+        <div class="library-card-content">
+
+            <h3>{{ title.title }}</h3>
+
+            <p class="library-meta">
+                {{ title.content_type }}
+                {% if title.release_year %}
+                    · {{ title.release_year }}
+                {% endif %}
+            </p>
+
+            <span class="status-badge {{ title.status }}">
+                {{ title.status.replace('_', ' ')|title }}
+            </span>
+
+            {% if title.rating is not none %}
+                <p class="library-rating">
+                    <i class="fa-solid fa-star"></i>
+                    {{ title.rating }}/10
+                </p>
+            {% endif %}
+
+            {% if title.genre %}
+                <p class="library-genre">{{ title.genre }}</p>
+            {% endif %}
+
+        </div>
+
+    </div>
+
+    {% else %}
+
+    <div class="empty-library">
+        <i class="fa-solid fa-film"></i>
+        <h3>Your library is empty</h3>
+        <p>Start building your entertainment collection.</p>
+
+        <a href="{{ url_for('add_content') }}" class="add-title-btn">
+            <i class="fa-solid fa-plus"></i>
+            Add Your First Title
+        </a>
+    </div>
+
+    {% endfor %}
+
+</div>
+
+{% endblock %}

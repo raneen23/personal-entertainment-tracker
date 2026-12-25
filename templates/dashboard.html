@@ -23,10 +23,10 @@
             <i class="fa-regular fa-bell"></i>
         </button>
 
-        <button class="add-title-btn">
-            <i class="fa-solid fa-plus"></i>
-            Add Title
-        </button>
+        <a href="{{ url_for('add_content') }}" class="add-title-btn">
+    <i class="fa-solid fa-plus"></i>
+    Add Title
+</a>
 
     </div>
 
@@ -44,7 +44,7 @@
             <span class="stat-label">TOTAL TITLES</span>
         </div>
 
-        <h2>0</h2>
+        <h2>{{ total_titles }}</h2>
         <p>Across your entertainment library</p>
     </div>
 
@@ -57,7 +57,7 @@
             <span class="stat-label">COMPLETED</span>
         </div>
 
-        <h2>0</h2>
+        <h2>{{ completed }}</h2>
         <p>Titles you've finished watching</p>
     </div>
 
@@ -70,7 +70,7 @@
             <span class="stat-label">WATCHING NOW</span>
         </div>
 
-        <h2>0</h2>
+        <h2>{{ watching }}</h2>
         <p>Currently in progress</p>
     </div>
 
@@ -83,7 +83,7 @@
             <span class="stat-label">WATCHLIST</span>
         </div>
 
-        <h2>0</h2>
+        <h2>{{ watchlist }}</h2>
         <p>Titles waiting to be explored</p>
     </div>
 
