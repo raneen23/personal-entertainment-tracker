@@ -52,6 +52,74 @@ def library():
 
     return render_template("library.html", titles=titles)
 
+@app.route("/edit/<int:title_id>", methods=["GET", "POST"])
+def edit_content(title_id):
+
+    connection = get_db_connection()
+
+    title = connection.execute(
+        "SELECT * FROM entertainment WHERE id = ?",
+        (title_id,)
+    ).fetchone()
+
+    if title is None:
+        connection.close()
+        return redirect(url_for("library"))
+
+    if request.method == "POST":
+
+        connection.execute("""
+            UPDATE entertainment
+            SET
+                title = ?,
+                content_type = ?,
+                genre = ?,
+                release_year = ?,
+                status = ?,
+                rating = ?,
+                poster_url = ?,
+                total_seasons = ?,
+                total_episodes = ?,
+                description = ?
+            WHERE id = ?
+        """, (
+            request.form.get("title"),
+            request.form.get("content_type"),
+            request.form.get("genre") or None,
+            int(request.form.get("release_year")) if request.form.get("release_year") else None,
+            request.form.get("status"),
+            float(request.form.get("rating")) if request.form.get("rating") else None,
+            request.form.get("poster_url") or None,
+            int(request.form.get("total_seasons")) if request.form.get("total_seasons") else None,
+            int(request.form.get("total_episodes")) if request.form.get("total_episodes") else None,
+            request.form.get("description") or None,
+            title_id
+        ))
+
+        connection.commit()
+        connection.close()
+
+        return redirect(url_for("library"))
+
+    connection.close()
+
+    return render_template("edit_content.html", title=title)
+
+@app.route("/delete/<int:title_id>", methods=["POST"])
+def delete_content(title_id):
+
+    connection = get_db_connection()
+
+    connection.execute(
+        "DELETE FROM entertainment WHERE id = ?",
+        (title_id,)
+    )
+
+    connection.commit()
+    connection.close()
+
+    return redirect(url_for("library"))
+
 
 @app.route("/add", methods=["GET", "POST"])
 def add_content():

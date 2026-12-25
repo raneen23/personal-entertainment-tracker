@@ -668,3 +668,49 @@ button {
     font-size: 13px;
     margin-bottom: 25px;
 }
+
+/* EDIT TITLE BUTTON */
+
+.edit-title-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 18px;
+    padding: 9px 13px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--text-secondary);
+    font-size: 11px;
+    font-weight: 600;
+    transition: 0.2s ease;
+}
+
+.edit-title-btn:hover {
+    background: var(--accent);
+    color: white;
+    border-color: var(--accent);
+}
+
+/* DELETE TITLE BUTTON */
+
+.delete-title-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 10px;
+    padding: 9px 13px;
+    border: 1px solid rgba(231, 76, 60, 0.25);
+    border-radius: 8px;
+    background: transparent;
+    color: #e57373;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.delete-title-btn:hover {
+    background: rgba(231, 76, 60, 0.12);
+    border-color: #e57373;
+}

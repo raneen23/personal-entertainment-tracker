@@ -47,9 +47,20 @@
                 </p>
             {% endif %}
 
-            {% if title.genre %}
-                <p class="library-genre">{{ title.genre }}</p>
-            {% endif %}
+            <a href="{{ url_for('edit_content', title_id=title.id) }}" class="edit-title-btn">
+    <i class="fa-solid fa-pen"></i>
+    Edit Title
+</a>
+
+<form method="POST" action="{{ url_for('delete_content', title_id=title.id) }}"
+      onsubmit="return confirm('Are you sure you want to delete this title?');">
+
+    <button type="submit" class="delete-title-btn">
+        <i class="fa-solid fa-trash"></i>
+        Delete
+    </button>
+
+</form>
 
         </div>
 
