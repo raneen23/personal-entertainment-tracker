@@ -29,6 +29,33 @@ def dashboard():
         "SELECT COUNT(*) FROM entertainment WHERE status = 'watchlist'"
     ).fetchone()[0]
 
+    movies = connection.execute(
+        "SELECT COUNT(*) FROM entertainment WHERE content_type = 'Movie'"
+    ).fetchone()[0]
+
+    tv_shows = connection.execute(
+        "SELECT COUNT(*) FROM entertainment WHERE content_type = 'TV Show'"
+    ).fetchone()[0]
+
+    anime = connection.execute(
+        "SELECT COUNT(*) FROM entertainment WHERE content_type = 'Anime'"
+    ).fetchone()[0]
+
+    monthly_activity = connection.execute("""
+        SELECT
+            strftime('%m', date_added) AS month,
+            COUNT(*) AS total
+        FROM entertainment
+        GROUP BY strftime('%m', date_added)
+        ORDER BY month
+    """).fetchall()
+
+    activity_data = [0] * 12
+
+    for row in monthly_activity:
+        month_index = int(row["month"]) - 1
+        activity_data[month_index] = row["total"]
+
     connection.close()
 
     return render_template(
@@ -36,7 +63,11 @@ def dashboard():
         total_titles=total_titles,
         completed=completed,
         watching=watching,
-        watchlist=watchlist
+        watchlist=watchlist,
+        movies=movies,
+        tv_shows=tv_shows,
+        anime=anime,
+        activity_data=activity_data
     )
 
 @app.route("/library")

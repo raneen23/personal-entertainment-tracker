@@ -104,7 +104,10 @@
         </div>
 
         <div class="chart-container">
-            <canvas id="monthlyActivityChart"></canvas>
+            <canvas
+    id="monthlyActivityChart"
+    data-activity='{{ activity_data | tojson }}'>
+</canvas>
         </div>
     </div>
 
@@ -118,10 +121,17 @@
         </div>
 
         <div class="chart-container doughnut-container">
-            <canvas id="contentDistributionChart"></canvas>
+            <canvas
+    id="contentDistributionChart"
+    data-movies="{{ movies }}"
+    data-tv-shows="{{ tv_shows }}"
+    data-anime="{{ anime }}">
+</canvas>
         </div>
     </div>
 
 </section>
+
+
 
 {% endblock %}

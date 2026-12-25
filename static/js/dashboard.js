@@ -21,7 +21,9 @@ if (monthlyCanvas) {
             datasets: [{
                 label: "Titles Watched",
 
-                data: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+               data: JSON.parse(
+    document.getElementById('monthlyActivityChart').dataset.activity
+),
 
                 borderColor: "#9875f5",
                 backgroundColor: "rgba(152, 117, 245, 0.12)",
@@ -86,7 +88,11 @@ if (distributionCanvas) {
             labels: ["Movies", "TV Shows", "Anime"],
 
             datasets: [{
-                data: [0, 0, 0],
+                data: [
+    Number(document.getElementById('contentDistributionChart').dataset.movies),
+    Number(document.getElementById('contentDistributionChart').dataset.tvShows),
+    Number(document.getElementById('contentDistributionChart').dataset.anime)
+],
 
                 backgroundColor: [
                     "#9875f5",
