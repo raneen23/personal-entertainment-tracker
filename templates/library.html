@@ -11,11 +11,43 @@
     </div>
 </div>
 
+<div class="library-toolbar">
+    <div class="library-search">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input
+            type="text"
+            id="librarySearch"
+            placeholder="Search your collection..."
+        >
+    </div>
+    <select id="contentTypeFilter" class="library-filter">
+    <option value="all">All Content</option>
+    <option value="movie">Movies</option>
+    <option value="tv show">TV Shows</option>
+    <option value="anime">Anime</option>
+</select>
+<select id="statusFilter" class="library-filter">
+    <option value="all">All Status</option>
+    <option value="watchlist">Watchlist</option>
+    <option value="watching">Currently Watching</option>
+    <option value="completed">Completed</option>
+</select>
+<select id="librarySort" class="library-filter">
+    <option value="newest">Recently Added</option>
+    <option value="oldest">Oldest Added</option>
+    <option value="title">Title (A–Z)</option>
+    <option value="rating">Highest Rated</option>
+</select>
+</div>
+
 <div class="library-grid">
 
     {% for title in titles %}
 
-    <div class="library-card">
+    <div class="library-card"
+     data-title="{{ title.title|lower }}"
+     data-rating="{{ title.rating if title.rating is not none else -1 }}"
+     data-date="{{ title.date_added }}">
 
         {% if title.poster_url %}
             <img src="{{ title.poster_url }}" alt="{{ title.title }}" class="library-poster">

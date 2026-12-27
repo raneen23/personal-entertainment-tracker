@@ -127,3 +127,84 @@ if (distributionCanvas) {
     });
 
 }
+// Library Search, Filters and Sorting
+
+const librarySearch = document.getElementById('librarySearch');
+const contentTypeFilter = document.getElementById('contentTypeFilter');
+const statusFilter = document.getElementById('statusFilter');
+const librarySort = document.getElementById('librarySort');
+
+function filterLibrary() {
+
+    const searchValue = librarySearch.value.toLowerCase();
+    const selectedType = contentTypeFilter.value;
+    const selectedStatus = statusFilter.value;
+
+    const libraryCards = document.querySelectorAll('.library-card');
+
+    libraryCards.forEach(card => {
+
+        const cardText = card.textContent.toLowerCase();
+
+        const contentType = card.querySelector('.library-meta')
+            .textContent.toLowerCase();
+
+        const status = card.querySelector('.status-badge')
+            .textContent.toLowerCase().trim();
+
+        const matchesSearch = cardText.includes(searchValue);
+
+        const matchesType =
+            selectedType === 'all' ||
+            contentType.includes(selectedType);
+
+        const matchesStatus =
+            selectedStatus === 'all' ||
+            status === selectedStatus;
+
+        card.style.display =
+            matchesSearch && matchesType && matchesStatus ? '' : 'none';
+
+    });
+
+}
+
+function sortLibrary() {
+
+    const libraryGrid = document.querySelector('.library-grid');
+    const cards = Array.from(
+        libraryGrid.querySelectorAll('.library-card')
+    );
+
+    const sortValue = librarySort.value;
+
+    cards.sort((a, b) => {
+
+        if (sortValue === 'title') {
+            return a.dataset.title.localeCompare(b.dataset.title);
+        }
+
+        if (sortValue === 'rating') {
+            return Number(b.dataset.rating) - Number(a.dataset.rating);
+        }
+
+        if (sortValue === 'oldest') {
+            return new Date(a.dataset.date) - new Date(b.dataset.date);
+        }
+
+        return new Date(b.dataset.date) - new Date(a.dataset.date);
+
+    });
+
+    cards.forEach(card => libraryGrid.appendChild(card));
+
+}
+
+if (librarySearch && contentTypeFilter && statusFilter && librarySort) {
+
+    librarySearch.addEventListener('input', filterLibrary);
+    contentTypeFilter.addEventListener('change', filterLibrary);
+    statusFilter.addEventListener('change', filterLibrary);
+    librarySort.addEventListener('change', sortLibrary);
+
+}
