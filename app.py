@@ -38,6 +38,10 @@ def dashboard():
         "SELECT COUNT(*) FROM entertainment WHERE status = 'watchlist'"
     ).fetchone()[0]
 
+    watchlist_titles = connection.execute(
+        "SELECT * FROM entertainment WHERE status = 'watchlist' ORDER BY date_added DESC"
+    ).fetchall()
+
     movies = connection.execute(
         "SELECT COUNT(*) FROM entertainment WHERE content_type = 'Movie'"
     ).fetchone()[0]
@@ -73,6 +77,7 @@ def dashboard():
         completed=completed,
         watching=watching,
         watchlist=watchlist,
+        watchlist_titles=watchlist_titles,
         currently_watching=currently_watching,
         movies=movies,
         tv_shows=tv_shows,
