@@ -81,6 +81,27 @@
                 <label>Total Episodes</label>
                 <input type="number" name="total_episodes" value="{{ title.total_episodes or '' }}">
             </div>
+            <div class="form-group">
+    <label for="current_season">Current Season</label>
+    <input
+        type="number"
+        id="current_season"
+        name="current_season"
+        min="0"
+        value="{{ title.current_season or 0 }}"
+    >
+</div>
+
+<div class="form-group">
+    <label for="current_episode">Current Episode</label>
+    <input
+        type="number"
+        id="current_episode"
+        name="current_episode"
+        min="0"
+        value="{{ title.current_episode or 0 }}"
+    >
+</div>
 
         </div>
 

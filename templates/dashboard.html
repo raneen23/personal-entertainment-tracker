@@ -86,7 +86,18 @@
         <h2>{{ watchlist }}</h2>
         <p>Titles waiting to be explored</p>
     </div>
+<!-- Episodes Watched -->
+<div class="stat-card">
+    <div class="stat-top">
+        <div class="stat-icon purple">
+            <i class="fa-solid fa-tv"></i>
+        </div>
+        <span class="stat-label">EPISODES WATCHED</span>
+    </div>
 
+    <h2>{{ total_episodes_watched }}</h2>
+    <p>Total episodes watched so far</p>
+</div>
 </section>
 
 <!-- ANALYTICS SECTION -->
@@ -132,6 +143,74 @@
 
 </section>
 
+<!-- CURRENTLY WATCHING SECTION -->
+<section class="currently-watching-section">
 
+    <div class="section-heading">
+        <div>
+            <h3>Currently Watching</h3>
+            <p>Continue where you left off</p>
+        </div>
+    </div>
+
+    <div class="currently-watching-grid">
+
+        {% for title in currently_watching %}
+
+        <div class="watching-card">
+
+            {% if title.poster_url %}
+                <img src="{{ title.poster_url }}" alt="{{ title.title }}">
+            {% else %}
+                <div class="watching-poster-placeholder">
+                    <i class="fa-solid fa-film"></i>
+                </div>
+            {% endif %}
+
+            <div class="watching-card-content">
+
+                <h4>{{ title.title }}</h4>
+
+                <p>{{ title.content_type }}</p>
+
+                {% if title.content_type in ['TV Show', 'Anime'] and title.total_episodes %}
+
+                    {% set progress = ((title.current_episode / title.total_episodes) * 100)|int %}
+
+                    <div class="progress-info">
+                        <span>Watching Progress</span>
+                        <span>{{ [progress, 100]|min }}%</span>
+                    </div>
+
+                    <div class="progress-track">
+                        <div class="progress-fill" style="width: {{ [progress, 100]|min }}%;"></div>
+                    </div>
+
+                    <p>
+                        Season {{ title.current_season or 0 }}
+                        · Episode {{ title.current_episode }} of {{ title.total_episodes }}
+                    </p>
+
+                    <a href="{{ url_for('edit_content', title_id=title.id) }}"
+   class="continue-watching-btn">
+    <i class="fa-solid fa-play"></i>
+    Update Progress
+</a>
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+        {% else %}
+
+        <p>No titles currently being watched.</p>
+
+        {% endfor %}
+
+    </div>
+
+</section>
 
 {% endblock %}

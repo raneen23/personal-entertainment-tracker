@@ -13,6 +13,10 @@ def dashboard():
 
     connection = get_db_connection()
 
+    total_episodes_watched = connection.execute(
+      "SELECT SUM(current_episode) FROM entertainment"
+    ).fetchone()[0] or 0
+
     total_titles = connection.execute(
         "SELECT COUNT(*) FROM entertainment"
     ).fetchone()[0]
@@ -20,10 +24,15 @@ def dashboard():
     completed = connection.execute(
         "SELECT COUNT(*) FROM entertainment WHERE status = 'completed'"
     ).fetchone()[0]
+    
 
     watching = connection.execute(
         "SELECT COUNT(*) FROM entertainment WHERE status = 'watching'"
     ).fetchone()[0]
+
+    currently_watching = connection.execute(
+        "SELECT * FROM entertainment WHERE status = 'watching' ORDER BY date_added DESC"
+    ).fetchall()
 
     watchlist = connection.execute(
         "SELECT COUNT(*) FROM entertainment WHERE status = 'watchlist'"
@@ -64,9 +73,11 @@ def dashboard():
         completed=completed,
         watching=watching,
         watchlist=watchlist,
+        currently_watching=currently_watching,
         movies=movies,
         tv_shows=tv_shows,
         anime=anime,
+        total_episodes_watched=total_episodes_watched,
         activity_data=activity_data
     )
 
@@ -111,6 +122,8 @@ def edit_content(title_id):
                 poster_url = ?,
                 total_seasons = ?,
                 total_episodes = ?,
+                current_season = ?,
+                current_episode = ?,
                 description = ?
             WHERE id = ?
         """, (
@@ -123,6 +136,8 @@ def edit_content(title_id):
             request.form.get("poster_url") or None,
             int(request.form.get("total_seasons")) if request.form.get("total_seasons") else None,
             int(request.form.get("total_episodes")) if request.form.get("total_episodes") else None,
+            int(request.form.get("current_season")) if request.form.get("current_season") else 0,
+            int(request.form.get("current_episode")) if request.form.get("current_episode") else 0,
             request.form.get("description") or None,
             title_id
         ))
@@ -166,6 +181,8 @@ def add_content():
         poster_url = request.form.get("poster_url")
         total_seasons = request.form.get("total_seasons")
         total_episodes = request.form.get("total_episodes")
+        current_season = request.form.get("current_season")
+        current_episode = request.form.get("current_episode")
         description = request.form.get("description")
 
         connection = get_db_connection()
@@ -181,6 +198,8 @@ def add_content():
                 poster_url,
                 total_seasons,
                 total_episodes,
+                current_season,
+                current_episode,
                 description
             )
             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
@@ -194,6 +213,8 @@ def add_content():
             poster_url,
             int(total_seasons) if total_seasons else None,
             int(total_episodes) if total_episodes else None,
+            int(current_season) if current_season else 0,
+            int(current_episode) if current_episode else 0,
             description
         ))
 

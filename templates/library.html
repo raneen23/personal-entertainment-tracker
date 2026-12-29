@@ -72,6 +72,29 @@
                 {{ title.status.replace('_', ' ')|title }}
             </span>
 
+            {% if title.content_type in ['TV Show', 'Anime'] and title.total_episodes %}
+    {% if title.status == 'completed' %}
+    {% set progress = 100 %}
+{% else %}
+    {% set progress = ((title.current_episode / title.total_episodes) * 100)|int %}
+{% endif %}
+
+    <div class="watch-progress">
+        <div class="progress-info">
+            <span>Watching Progress</span>
+            <span>{{ progress }}%</span>
+        </div>
+
+        <div class="progress-track">
+            <div class="progress-fill" style="width: {{ [progress, 100]|min }}%;"></div>
+        </div>
+
+        <p class="episode-info">
+            Episode {{ title.current_episode }} of {{ title.total_episodes }}
+        </p>
+    </div>
+{% endif %}
+
             {% if title.rating is not none %}
                 <p class="library-rating">
                     <i class="fa-solid fa-star"></i>
